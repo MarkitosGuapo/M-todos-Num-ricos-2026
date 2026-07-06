@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/base :: layout('Inicio - Métodos Numéricos', ~{::section})}">
+<body>
+    <section>
+        <div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold" th:text="${mensaje}">Bienvenido</h1>
+                <p class="col-md-8 mx-auto fs-4">
+                    Selecciona un método numérico desde el menú de navegación para comenzar a resolver tus ecuaciones y funciones.
+                </p>
+                <a class="btn btn-primary btn-lg mt-3" th:href="@{/raices}" role="button">Comenzar</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

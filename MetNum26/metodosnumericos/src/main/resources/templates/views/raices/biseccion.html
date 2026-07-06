@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Método de Bisección', ~{::section})}">
+<body>
+    <section>
+        <h2 class="mb-4 text-primary">Método de Bisección</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Configuración de la Función</h5>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/raices/biseccion}" th:object="${biseccion}" method="post" class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold">Función f(x)</label>
+                        <input type="text" class="form-control" th:field="*{funcion}" placeholder="Ejemplo: x^3 - 2*x - 5" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Límite Inferior (xi)</label>
+                        <input type="number" step="any" class="form-control" th:field="*{xi}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Límite Superior (xu)</label>
+                        <input type="number" step="any" class="form-control" th:field="*{xu}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Tolerancia (%)</label>
+                        <input type="number" step="any" class="form-control" th:field="*{tolerancia}" placeholder="Ej. 0.01" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Máx. Iteraciones</label>
+                        <input type="number" class="form-control" th:field="*{maxIteraciones}" value="50" required>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-calculator"></i> Calcular Raíz
+                        </button>
+                        <a th:href="@{/raices}" class="btn btn-outline-secondary ms-2">Volver al Menú</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div th:if="${errorMsj}" class="alert alert-danger d-flex align-items-center shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div th:text="${errorMsj}"></div>
+        </div>
+
+        <div th:if="${resultados}" class="card shadow-sm">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Tabla de Iteraciones</h5>
+                <span class="badge bg-light text-success fs-6">
+                    Raíz aproximada: <span th:text="${#numbers.formatDecimal(raizFinal, 1, 6)}"></span>
+                </span>
+            </div>
+            <div class="card-body p-0 table-responsive">
+                <table class="table table-striped table-hover mb-0 text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>i</th>
+                            <th>xi</th>
+                            <th>xu</th>
+                            <th class="bg-primary">xr (Raíz)</th>
+                            <th>f(xi)</th>
+                            <th>f(xr)</th>
+                            <th>f(xi)*f(xr)</th>
+                            <th>Error (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="fila : ${resultados}">
+                            <td th:text="${fila.iteracion}"></td>
+                            <td th:text="${#numbers.formatDecimal(fila.xi, 1, 4)}"></td>
+                            <td th:text="${#numbers.formatDecimal(fila.xu, 1, 4)}"></td>
+                            <td class="table-primary fw-bold" th:text="${#numbers.formatDecimal(fila.xr, 1, 6)}"></td>
+                            <td th:text="${#numbers.formatDecimal(fila.fxi, 1, 4)}"></td>
+                            <td th:text="${#numbers.formatDecimal(fila.fxr, 1, 4)}"></td>
+                            <td th:text="${#numbers.formatDecimal(fila.fxi_fxr, 1, 4)}"></td>
+                            <td>
+                                <span th:if="${fila.iteracion == 1}" class="text-muted">---</span>
+                                <span th:unless="${fila.iteracion == 1}" 
+                                      th:text="${#numbers.formatDecimal(fila.error, 1, 4) + '%'}"
+                                      th:classappend="${fila.error <= biseccion.tolerancia} ? 'text-success fw-bold' : ''">
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

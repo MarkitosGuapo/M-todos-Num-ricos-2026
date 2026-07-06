@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Raices de Ecuaciones', ~{::section})}">
+<body>
+    <section class="text-center mt-5">
+        <h2>Direccionamiento correcto</h2>
+        
+        <!-- Botón de utilidad para retornar al menú de raíces -->
+        <a th:href="@{/raices}" class="btn btn-outline-primary mt-4">
+            Volver a Raíces de Ecuaciones
+        </a>
+    </section>
+</body>
+</html>

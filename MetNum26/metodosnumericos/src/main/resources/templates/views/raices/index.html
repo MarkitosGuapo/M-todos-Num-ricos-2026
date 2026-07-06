@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Raices de ecuaciones', ~{::section})}">
+<body>
+    <section>
+        <h2>Unidad ll- Raíces de Ecuaciones</h2>
+        <p>Calculo de raices para funciones de polinomios, exponenciales utilizando distintos métodos numericos para su obtención</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <h3>Metodos Cerrados:</h3>
+                <ul class="list-group">
+                    <li class="list-group-item"><a th:href="@{/raices/biseccion}">Metodo de biseccion</a></li>
+                    <li class="list-group-item"><a th:href="@{/raices/regla-falsa}">metodo de la regla falsa</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-md-6">
+                <h3>Metodos Abiertos:</h3>
+                <ul class="list-group">
+                    <li class="list-group-item"><a th:href="@{/raices/punto-fijo}">Metodo de iteracion de punto fijo</a></li>
+                    <li class="list-group-item"><a th:href="@{/raices/newton-raphson}">Metodo de newton raphson</a></li>
+                    <li class="list-group-item"><a th:href="@{/raices/secante}">metodo de la secante</a></li>
+                    <li class="list-group-item"><a th:href="@{/raices/secante-modificada}">metodo de la secante modificada</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-MetodosnumericosApplication<metodosnumericos>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "itses.edu.mx.marg.metodosnumericos.MetodosnumericosApplication",
+            "projectName": "metodosnumericos",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
