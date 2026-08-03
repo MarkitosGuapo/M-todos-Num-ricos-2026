@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Método de la Regla Falsa', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Regla Falsa</h2>
+
+    <form th:action="@{/raices/regla-falsa}"
+          th:object="${reglaFalsaReq}"
+          method="post">
+
+        <div class="mb-3">
+            <label for="xl" class="form-label">Valor de XL</label>
+            <input
+                    type="number"
+                    step="any"
+                    class="form-control"
+                    th:field="*{xl}"
+                    id="xl"
+                    required>
+        </div>
+
+        <div class="mb-3">
+            <label for="xu" class="form-label">Valor de XU</label>
+            <input
+                    type="number"
+                    step="any"
+                    class="form-control"
+                    th:field="*{xu}"
+                    id="xu"
+                    required>
+        </div>
+
+        <div class="mb-3">
+            <label for="fx" class="form-label">Función f(x)</label>
+            <input
+                    type="text"
+                    class="form-control"
+                    th:field="*{fx}"
+                    id="fx"
+                    placeholder="Ejemplo: x^3-5*x+1"
+                    required>
+        </div>
+
+        <div class="mb-3">
+            <label for="er" class="form-label">Error relativo (%)</label>
+            <input
+                    type="number"
+                    step="any"
+                    class="form-control"
+                    th:field="*{er}"
+                    id="er"
+                    required>
+        </div>
+
+        <div class="mb-3">
+            <label for="maximoIteraciones" class="form-label">
+                Máximo de iteraciones
+            </label>
+
+            <input
+                    type="number"
+                    class="form-control"
+                    th:field="*{maximoIteraciones}"
+                    id="maximoIteraciones"
+                    required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Resolver
+        </button>
+
+        <a th:href="@{/raices}" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>

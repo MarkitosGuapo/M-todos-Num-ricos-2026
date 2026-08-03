@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Regla Falsa', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Regla Falsa</h2>
+
+    <!-- Mensaje de error -->
+    <div
+            th:if="${errorMsj}"
+            class="alert alert-danger">
+
+        <span th:text="${errorMsj}"></span>
+
+    </div>
+
+    <!-- Tabla de resultados -->
+    <div
+            th:if="${not #lists.isEmpty(resultados)}"
+            class="table-responsive mt-3">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+            <tr>
+
+                <th>Iteración</th>
+                <th>XL</th>
+                <th>XU</th>
+                <th>XR</th>
+                <th>FXL</th>
+                <th>FXU</th>
+                <th>FXR</th>
+                <th>Error (%)</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="fila : ${resultados}">
+
+                <td th:text="${fila.iteracion}"></td>
+
+                <td th:text="${#numbers.formatDecimal(fila.xl,1,6)}"></td>
+
+                <td th:text="${#numbers.formatDecimal(fila.xu,1,6)}"></td>
+
+                <td th:text="${#numbers.formatDecimal(fila.xr,1,6)}"></td>
+
+                <td th:text="${#numbers.formatDecimal(fila.fxl,1,6)}"></td>
+
+                <td th:text="${#numbers.formatDecimal(fila.fxu,1,6)}"></td>
+
+                <td th:text="${#numbers.formatDecimal(fila.fxr,1,6)}"></td>
+
+                <td th:text="${#numbers.formatDecimal(fila.er,1,6)}"></td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Raíz final -->
+    <div
+            th:if="${raizFinal}"
+            class="alert alert-success mt-3">
+
+        <strong>Raíz aproximada:</strong>
+
+        <span
+                th:text="${#numbers.formatDecimal(raizFinal,1,8)}">
+        </span>
+
+    </div>
+
+    <!-- Sin resultados -->
+    <div
+            th:if="${#lists.isEmpty(resultados) and errorMsj == null}"
+            class="alert alert-warning">
+
+        No hubo resultados para mostrar.
+
+    </div>
+
+    <a
+            th:href="@{/raices}"
+            class="btn btn-secondary mt-3">
+
+        Regresar
+
+    </a>
+
+</section>
+
+</body>
+
+</html>

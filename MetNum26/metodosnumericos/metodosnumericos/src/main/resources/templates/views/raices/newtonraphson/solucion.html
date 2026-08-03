@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Newton-Raphson', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Newton-Raphson</h2>
+
+    <div th:if="${errorMsj}" class="alert alert-danger">
+        <span th:text="${errorMsj}"></span>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(resultados)}" class="table-responsive mt-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Iteración</th>
+                <th>Xi</th>
+                <th>F(Xi)</th>
+                <th>F'(Xi)</th>
+                <th>Xi+1</th>
+                <th>Error (%)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fila : ${resultados}">
+                <td th:text="${fila.iteracion}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.xi,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.fxi,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.fxiPrima,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.xiSiguiente,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.er,1,6)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${raizFinal}" class="alert alert-success mt-3">
+        <strong>Raíz aproximada:</strong>
+        <span th:text="${#numbers.formatDecimal(raizFinal,1,8)}"></span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(resultados) and errorMsj == null}" class="alert alert-warning">
+        No hubo resultados para mostrar.
+    </div>
+
+    <a th:href="@{/raices}" class="btn btn-secondary mt-3">Regresar</a>
+
+</section>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Método de Iteración de Punto Fijo', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Iteración de Punto Fijo</h2>
+
+    <form th:action="@{/raices/punto-fijo}"
+          th:object="${puntoFijoReq}"
+          method="post">
+
+        <div class="mb-3">
+            <label for="x0" class="form-label">Valor inicial X0</label>
+            <input type="number" step="any" class="form-control" th:field="*{x0}" id="x0" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="gx" class="form-label">Función g(x)</label>
+            <input type="text" class="form-control" th:field="*{gx}" id="gx"
+                   placeholder="Ejemplo: (5-x^3)/(-3*x^2) despejada de f(x)=0" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="er" class="form-label">Error relativo aprox (%)</label>
+            <input type="number" step="any" class="form-control" th:field="*{er}" id="er" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="maximoIteraciones" class="form-label">Máximo de Iteraciones</label>
+            <input type="number" class="form-control" th:field="*{maximoIteraciones}" id="maximoIteraciones" required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Resolver</button>
+        <a th:href="@{/raices}" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>
