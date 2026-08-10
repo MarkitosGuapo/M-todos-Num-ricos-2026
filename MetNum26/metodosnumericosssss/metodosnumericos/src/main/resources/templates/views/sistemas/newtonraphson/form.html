@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Newton-Raphson (Sistemas)', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Newton-Raphson (Sistema 2x2)</h2>
+
+    <form th:action="@{/sistemas/newton-raphson}" th:object="${newtonRaphsonSistemaReq}" method="post">
+
+        <div class="mb-3">
+            <label for="x0" class="form-label">Valor inicial X0</label>
+            <input type="number" step="any" class="form-control" th:field="*{x0}" id="x0" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="y0" class="form-label">Valor inicial Y0</label>
+            <input type="number" step="any" class="form-control" th:field="*{y0}" id="y0" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="f1" class="form-label">Función f1(x, y)</label>
+            <input type="text" class="form-control" th:field="*{f1}" id="f1"
+                   placeholder="Ejemplo: x^2+y^2-4" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="f2" class="form-label">Función f2(x, y)</label>
+            <input type="text" class="form-control" th:field="*{f2}" id="f2"
+                   placeholder="Ejemplo: x*y-1" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="er" class="form-label">Error relativo aprox (%)</label>
+            <input type="number" step="any" class="form-control" th:field="*{er}" id="er" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="maximoIteraciones" class="form-label">Máximo de Iteraciones</label>
+            <input type="number" class="form-control" th:field="*{maximoIteraciones}" id="maximoIteraciones" required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Resolver</button>
+        <a th:href="@{/sistemas}" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>

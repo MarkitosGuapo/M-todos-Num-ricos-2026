@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Gauss-Seidel', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Gauss-Seidel</h2>
+
+    <div th:if="${errorMsj}" class="alert alert-danger">
+        <span th:text="${errorMsj}"></span>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(resultados)}" class="table-responsive mt-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Iteración</th>
+                <th th:each="j : ${#numbers.sequence(1, n)}" th:text="'X' + ${j}"></th>
+                <th>Error relativo (%)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fila : ${resultados}">
+                <td th:text="${fila.iteracion}"></td>
+                <td th:each="valor : ${fila.valores}" th:text="${#numbers.formatDecimal(valor,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.er,1,6)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${#lists.isEmpty(resultados) and errorMsj == null}" class="alert alert-warning">
+        No hubo resultados para mostrar.
+    </div>
+
+    <a th:href="@{/sistemas}" class="btn btn-secondary mt-3">Regresar</a>
+
+</section>
+
+</body>
+
+</html>

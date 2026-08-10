@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Sistemas de Ecuaciones', ~{::section})}">
+<body>
+    <section>
+        <h2>Unidad III - Sistemas de Ecuaciones</h2>
+        <p>Solución de sistemas de ecuaciones lineales (máximo 4x4) y sistemas de ecuaciones no lineales de 2x2, mediante métodos numéricos directos e iterativos.</p>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <h3>Métodos Directos (máximo 4x4):</h3>
+                <ul class="list-group">
+                    <li class="list-group-item"><a th:href="@{/sistemas/determinante}">Determinantes</a></li>
+                    <li class="list-group-item"><a th:href="@{/sistemas/gauss}">Eliminación Gaussiana</a></li>
+                    <li class="list-group-item"><a th:href="@{/sistemas/gauss-jordan}">Gauss-Jordan</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h3>Métodos Iterativos (máximo 4x4):</h3>
+                <ul class="list-group">
+                    <li class="list-group-item"><a th:href="@{/sistemas/jacobi}">Jacobi</a></li>
+                    <li class="list-group-item"><a th:href="@{/sistemas/gauss-seidel}">Gauss-Seidel</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h3>Sistemas de Ecuaciones no Lineales (2 ecuaciones):</h3>
+                <ul class="list-group">
+                    <li class="list-group-item"><a th:href="@{/sistemas/punto-fijo}">Iteración de Punto Fijo</a></li>
+                    <li class="list-group-item"><a th:href="@{/sistemas/newton-raphson}">Newton-Raphson</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

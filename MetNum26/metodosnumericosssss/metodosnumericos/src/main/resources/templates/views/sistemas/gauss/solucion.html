@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Eliminación Gaussiana', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Eliminación Gaussiana</h2>
+
+    <div th:if="${errorMsj}" class="alert alert-danger">
+        <span th:text="${errorMsj}"></span>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(pasos)}" class="table-responsive mt-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Paso</th>
+                <th>Descripción</th>
+                <th>Matriz resultante</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fila : ${pasos}">
+                <td th:text="${fila.paso}"></td>
+                <td th:text="${fila.descripcion}"></td>
+                <td th:text="${fila.matrizResultante}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${solucion != null}" class="alert alert-success mt-3">
+        <strong>Solución:</strong>
+        <span th:each="valor, iter : ${solucion}">
+            x<sub th:text="${iter.index + 1}"></sub> = <span th:text="${#numbers.formatDecimal(valor,1,6)}"></span>&nbsp;&nbsp;
+        </span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(pasos) and errorMsj == null}" class="alert alert-warning">
+        No hubo resultados para mostrar.
+    </div>
+
+    <a th:href="@{/sistemas}" class="btn btn-secondary mt-3">Regresar</a>
+
+</section>
+
+</body>
+
+</html>

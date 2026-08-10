@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Determinantes', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Determinantes</h2>
+
+    <form th:action="@{/sistemas/determinante}" th:object="${determinanteReq}" method="post">
+
+        <div class="mb-3" style="max-width: 200px;">
+            <label for="n" class="form-label">Tamaño del sistema (n)</label>
+            <select class="form-select" th:field="*{n}" id="n" onchange="actualizarTamano()">
+                <option value="2">2 x 2</option>
+                <option value="3">3 x 3</option>
+                <option value="4">4 x 4</option>
+            </select>
+        </div>
+
+        <h5>Matriz A</h5>
+        <table class="table table-bordered w-auto" id="tablaMatriz">
+            <tbody>
+                <tr th:each="i : ${#numbers.sequence(0,3)}" th:attr="data-row=${i}">
+                    <td th:each="j : ${#numbers.sequence(0,3)}" th:attr="data-col=${j}">
+                        <input type="number" step="any" class="form-control" style="width: 90px;"
+                               th:field="*{matriz[__${i}__][__${j}__]}" required>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="btn btn-primary mt-3" type="submit">Resolver</button>
+        <a th:href="@{/sistemas}" class="btn btn-secondary mt-3">Cancelar</a>
+
+    </form>
+
+</section>
+
+<script th:inline="javascript">
+    function actualizarTamano() {
+        const n = parseInt(document.getElementById('n').value, 10);
+        const tabla = document.getElementById('tablaMatriz');
+        tabla.querySelectorAll('tr').forEach(function (fila) {
+            const r = parseInt(fila.getAttribute('data-row'), 10);
+            fila.style.display = (r < n) ? '' : 'none';
+            fila.querySelectorAll('td').forEach(function (celda) {
+                const c = parseInt(celda.getAttribute('data-col'), 10);
+                celda.style.display = (c < n) ? '' : 'none';
+            });
+        });
+    }
+    document.addEventListener('DOMContentLoaded', actualizarTamano);
+</script>
+
+</body>
+
+</html>
