@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Regresión Polinomial', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Regresión Polinomial</h2>
+
+    <form th:action="@{/ajuste/regresion-polinomial}" th:object="${regresionPolinomialReq}" method="post">
+
+        <div class="row">
+            <div class="col-auto mb-3">
+                <label for="n" class="form-label">Cantidad de puntos (n)</label>
+                <select class="form-select" th:field="*{n}" id="n" onchange="actualizarTamano()">
+                    <option th:each="i : ${#numbers.sequence(2,10)}" th:value="${i}" th:text="${i} + ' puntos'"></option>
+                </select>
+            </div>
+
+            <div class="col-auto mb-3">
+                <label for="grado" class="form-label">Grado del polinomio</label>
+                <select class="form-select" th:field="*{grado}" id="grado">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+        </div>
+
+        <h5>Puntos (Xi, Yi)</h5>
+        <table class="table table-bordered w-auto" id="tablaPuntos">
+            <thead>
+                <tr><th>Xi</th><th>Yi</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="i : ${#numbers.sequence(0,9)}" th:attr="data-row=${i}">
+                    <td>
+                        <input type="number" step="any" class="form-control" style="width: 110px;"
+                               th:field="*{vectorX[__${i}__]}" required>
+                    </td>
+                    <td>
+                        <input type="number" step="any" class="form-control" style="width: 110px;"
+                               th:field="*{vectorY[__${i}__]}" required>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="btn btn-primary mt-3" type="submit">Resolver</button>
+        <a th:href="@{/ajuste}" class="btn btn-secondary mt-3">Cancelar</a>
+
+    </form>
+
+</section>
+
+<script th:inline="javascript">
+    function actualizarTamano() {
+        const n = parseInt(document.getElementById('n').value, 10);
+        document.getElementById('tablaPuntos').querySelectorAll('tbody tr').forEach(function (fila) {
+            const r = parseInt(fila.getAttribute('data-row'), 10);
+            fila.style.display = (r < n) ? '' : 'none';
+        });
+    }
+    document.addEventListener('DOMContentLoaded', actualizarTamano);
+</script>
+
+</body>
+
+</html>

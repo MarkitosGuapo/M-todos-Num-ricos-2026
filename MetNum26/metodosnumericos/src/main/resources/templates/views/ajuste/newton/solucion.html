@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Newton', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Diferencias Divididas de Newton</h2>
+
+    <div th:if="${errorMsj}" class="alert alert-danger">
+        <span th:text="${errorMsj}"></span>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(coeficientes)}" class="table-responsive mt-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Orden</th>
+                <th>Coeficiente (b)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fila : ${coeficientes}">
+                <td th:text="${fila.orden}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.coeficiente,1,6)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${polinomio}" class="alert alert-secondary mt-3">
+        <strong>Polinomio:</strong> <span th:text="${polinomio}"></span>
+    </div>
+
+    <div th:if="${yEstimado != null and errorMsj == null}" class="alert alert-success">
+        <strong>Valor estimado:</strong> y = <span th:text="${#numbers.formatDecimal(yEstimado,1,8)}"></span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(coeficientes) and errorMsj == null}" class="alert alert-warning">
+        No hubo resultados para mostrar.
+    </div>
+
+    <a th:href="@{/ajuste}" class="btn btn-secondary mt-3">Regresar</a>
+
+</section>
+
+</body>
+
+</html>

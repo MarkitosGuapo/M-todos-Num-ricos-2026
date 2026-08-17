@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Ajuste de Curvas', ~{::section})}">
+<body>
+    <section>
+        <h2>Unidad IV - Ajuste de Curvas</h2>
+        <p>Aproximación de funciones mediante interpolación de puntos conocidos y ajuste de curvas por regresión.</p>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <h3>Interpolación (grado máximo 4):</h3>
+                <ul class="list-group">
+                    <li class="list-group-item"><a th:href="@{/ajuste/newton-interpolacion}">Diferencias Divididas de Newton</a></li>
+                    <li class="list-group-item"><a th:href="@{/ajuste/lagrange}">Polinomio de Lagrange</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-6">
+                <h3>Regresión:</h3>
+                <ul class="list-group">
+                    <li class="list-group-item"><a th:href="@{/ajuste/regresion-lineal}">Regresión Lineal</a></li>
+                    <li class="list-group-item"><a th:href="@{/ajuste/regresion-polinomial}">Regresión Polinomial (grado máximo 4)</a></li>
+                    <li class="list-group-item"><a th:href="@{/ajuste/regresion-multiple}">Regresión Lineal Múltiple (2 variables)</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

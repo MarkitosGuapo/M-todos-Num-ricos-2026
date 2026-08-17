@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Regresión Lineal Múltiple', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Regresión Lineal Múltiple (2 variables)</h2>
+
+    <div th:if="${errorMsj}" class="alert alert-danger">
+        <span th:text="${errorMsj}"></span>
+    </div>
+
+    <div th:if="${solucion != null}" class="mt-3">
+        <table class="table table-bordered w-auto">
+            <tbody>
+            <tr><th>b0</th><td th:text="${#numbers.formatDecimal(solucion.b0,1,6)}"></td></tr>
+            <tr><th>b1</th><td th:text="${#numbers.formatDecimal(solucion.b1,1,6)}"></td></tr>
+            <tr><th>b2</th><td th:text="${#numbers.formatDecimal(solucion.b2,1,6)}"></td></tr>
+            <tr><th>r²</th><td th:text="${#numbers.formatDecimal(solucion.r2,1,6)}"></td></tr>
+            </tbody>
+        </table>
+
+        <div class="alert alert-success">
+            <strong>Ecuación:</strong> <span th:text="${solucion.ecuacion}"></span>
+        </div>
+    </div>
+
+    <div th:if="${solucion == null and errorMsj == null}" class="alert alert-warning">
+        No hubo resultados para mostrar.
+    </div>
+
+    <a th:href="@{/ajuste}" class="btn btn-secondary mt-3">Regresar</a>
+
+</section>
+
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Lagrange', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Polinomio de Lagrange</h2>
+
+    <div th:if="${errorMsj}" class="alert alert-danger">
+        <span th:text="${errorMsj}"></span>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(terminos)}" class="table-responsive mt-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Término</th>
+                <th>Xi</th>
+                <th>Yi</th>
+                <th>Li(x)</th>
+                <th>Contribución (Yi × Li)</th>
+                <th>Y estimado parcial</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fila : ${terminos}">
+                <td th:text="${fila.termino}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.xi,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.yi,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.li,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.contribucion,1,6)}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.yEstimadoParcial,1,6)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${yEstimado != null and errorMsj == null}" class="alert alert-success">
+        <strong>Valor estimado:</strong> y = <span th:text="${#numbers.formatDecimal(yEstimado,1,8)}"></span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(terminos) and errorMsj == null}" class="alert alert-warning">
+        No hubo resultados para mostrar.
+    </div>
+
+    <a th:href="@{/ajuste}" class="btn btn-secondary mt-3">Regresar</a>
+
+</section>
+
+</body>
+
+</html>
