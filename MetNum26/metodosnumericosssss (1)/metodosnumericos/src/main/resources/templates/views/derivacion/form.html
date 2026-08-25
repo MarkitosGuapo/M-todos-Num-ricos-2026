@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Diferenciación Numérica', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Diferenciación Numérica</h2>
+
+    <form th:action="@{/derivacion/calcular}" th:object="${derivacionReq}" method="post">
+
+        <div class="mb-3">
+            <label for="fx" class="form-label">Función f(x)</label>
+            <input type="text" class="form-control" th:field="*{fx}" id="fx"
+                   placeholder="Ejemplo: x^3 - 2*x + 1" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="x" class="form-label">Punto x</label>
+            <input type="number" step="any" class="form-control" th:field="*{x}" id="x" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="h" class="form-label">Tamaño de paso (h)</label>
+            <input type="number" step="any" class="form-control" th:field="*{h}" id="h" required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Resolver</button>
+        <a th:href="@{/derivacion}" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>

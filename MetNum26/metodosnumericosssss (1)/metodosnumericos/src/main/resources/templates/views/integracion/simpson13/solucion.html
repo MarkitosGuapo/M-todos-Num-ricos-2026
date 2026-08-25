@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Simpson 1/3', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Simpson 1/3</h2>
+
+    <div th:if="${errorMsj}" class="alert alert-danger">
+        <span th:text="${errorMsj}"></span>
+    </div>
+
+    <div th:if="${solucion != null}" class="mt-3">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                <tr>
+                    <th>i</th>
+                    <th>Xi</th>
+                    <th>F(Xi)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="fila : ${solucion.puntos}">
+                    <td th:text="${fila.i}"></td>
+                    <td th:text="${#numbers.formatDecimal(fila.xi,1,6)}"></td>
+                    <td th:text="${#numbers.formatDecimal(fila.fxi,1,6)}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p><strong>h:</strong> <span th:text="${#numbers.formatDecimal(solucion.h,1,6)}"></span></p>
+
+        <div class="alert alert-success">
+            <strong>Integral:</strong> <span th:text="${#numbers.formatDecimal(solucion.integral,1,8)}"></span>
+        </div>
+    </div>
+
+    <div th:if="${solucion == null and errorMsj == null}" class="alert alert-warning">
+        No hubo resultados para mostrar.
+    </div>
+
+    <a th:href="@{/integracion}" class="btn btn-secondary mt-3">Regresar</a>
+
+</section>
+
+</body>
+
+</html>

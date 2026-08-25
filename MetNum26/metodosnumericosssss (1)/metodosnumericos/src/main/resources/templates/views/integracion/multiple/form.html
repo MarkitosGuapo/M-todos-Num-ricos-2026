@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Integración Múltiple', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Integración Múltiple (2 variables)</h2>
+
+    <form th:action="@{/integracion/multiple}" th:object="${multipleReq}" method="post">
+
+        <div class="mb-3">
+            <label for="fxy" class="form-label">Función f(x, y)</label>
+            <input type="text" class="form-control" th:field="*{fxy}" id="fxy"
+                   placeholder="Ejemplo: x^2 + y^2" required>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <label for="ax" class="form-label">Límite inferior de x</label>
+                <input type="number" step="any" class="form-control" th:field="*{ax}" id="ax" required>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label for="bx" class="form-label">Límite superior de x</label>
+                <input type="number" step="any" class="form-control" th:field="*{bx}" id="bx" required>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label for="ay" class="form-label">Límite inferior de y</label>
+                <input type="number" step="any" class="form-control" th:field="*{ay}" id="ay" required>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label for="by" class="form-label">Límite superior de y</label>
+                <input type="number" step="any" class="form-control" th:field="*{by}" id="by" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <label for="nx" class="form-label">Subintervalos en x (par)</label>
+                <input type="number" class="form-control" th:field="*{nx}" id="nx" required>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label for="ny" class="form-label">Subintervalos en y (par)</label>
+                <input type="number" class="form-control" th:field="*{ny}" id="ny" required>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Resolver</button>
+        <a th:href="@{/integracion}" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Simpson 1/3', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Simpson 1/3</h2>
+
+    <form th:action="@{/integracion/simpson13}" th:object="${simpson13Req}" method="post">
+
+        <div class="mb-3">
+            <label for="fx" class="form-label">Función f(x)</label>
+            <input type="text" class="form-control" th:field="*{fx}" id="fx"
+                   placeholder="Ejemplo: x^2 + 1" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="a" class="form-label">Límite inferior (a)</label>
+            <input type="number" step="any" class="form-control" th:field="*{a}" id="a" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="b" class="form-label">Límite superior (b)</label>
+            <input type="number" step="any" class="form-control" th:field="*{b}" id="b" required>
+        </div>
+
+        <div class="mb-3" style="max-width: 250px;">
+            <label for="n" class="form-label">Número de subintervalos (n)</label>
+            <input type="number" class="form-control" th:field="*{n}" id="n" required>
+            <div class="form-text">n debe ser un número par (n=2 para aplicación simple, mayor para múltiples aplicaciones).</div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Resolver</button>
+        <a th:href="@{/integracion}" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>

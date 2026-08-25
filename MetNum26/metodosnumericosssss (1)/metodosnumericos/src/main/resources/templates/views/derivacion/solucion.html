@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Solución - Diferenciación Numérica', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Resultados - Diferenciación Numérica</h2>
+
+    <div th:if="${errorMsj}" class="alert alert-danger">
+        <span th:text="${errorMsj}"></span>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(resultados)}" class="table-responsive mt-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Orden</th>
+                <th>Fórmula</th>
+                <th>Valor</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fila : ${resultados}">
+                <td th:text="${fila.orden}"></td>
+                <td th:text="${fila.formula}"></td>
+                <td th:text="${#numbers.formatDecimal(fila.valor,1,6)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${#lists.isEmpty(resultados) and errorMsj == null}" class="alert alert-warning">
+        No hubo resultados para mostrar.
+    </div>
+
+    <a th:href="@{/derivacion}" class="btn btn-secondary mt-3">Regresar</a>
+
+</section>
+
+</body>
+
+</html>

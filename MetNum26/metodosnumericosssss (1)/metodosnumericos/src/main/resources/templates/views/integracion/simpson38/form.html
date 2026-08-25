@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: layout('Simpson 3/8', ~{::section})}">
+
+<body>
+
+<section class="container mt-4">
+
+    <h2>Captura de datos - Simpson 3/8</h2>
+
+    <form th:action="@{/integracion/simpson38}" th:object="${simpson38Req}" method="post">
+
+        <div class="mb-3">
+            <label for="fx" class="form-label">Función f(x)</label>
+            <input type="text" class="form-control" th:field="*{fx}" id="fx"
+                   placeholder="Ejemplo: x^2 + 1" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="a" class="form-label">Límite inferior (a)</label>
+            <input type="number" step="any" class="form-control" th:field="*{a}" id="a" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="b" class="form-label">Límite superior (b)</label>
+            <input type="number" step="any" class="form-control" th:field="*{b}" id="b" required>
+        </div>
+
+        <div class="form-text mb-3">Simpson 3/8 (aplicación simple) usa siempre 3 subintervalos fijos.</div>
+
+        <button class="btn btn-primary" type="submit">Resolver</button>
+        <a th:href="@{/integracion}" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>
